@@ -23,7 +23,7 @@ const projects = [
     description: "Ayalon Park is an urban mixed-use senior-living development organized around a central piazza framed by shops, cafés, and community services. Approximately 450 residences range from a compact micro-unit tower conceived as a “Bird’s Nest” to larger apartments supporting varied stages of senior living. A fitness center, sports complex, swimming pool, recovery hotel, and nursing-care department reinforce the project as an integrated part of the surrounding neighborhood rather than an isolated residential enclave. The development is conceived as the practice’s most urban, integrated, and ambitious senior-living project to date.",
     contribution: "Work included construction documentation and detailed drawings; multidisciplinary consultant coordination; integration of architectural and consultant packages; site visits and construction-phase coordination; façade design and development; and communication with municipal authorities and regulatory bodies.",
     tags: ["Senior Living", "Mixed Use", "Façade Design", "Construction Documents"],
-    images: ["pro-ayalon-01.jpg", "pro-ayalon-02.jpg", "pro-ayalon-03.jpg", "pro-ayalon-04.jpg", "pro-ayalon-05.jpg", "pro-ayalon-06.jpg", "pro-ayalon-07.jpg", "pro-ayalon-08.jpg", "pro-ayalon-09.jpg", "pro-ayalon-10.jpg", "pro-ayalon-11.jpg", "pro-ayalon-12.jpg", "pro-ayalon-13.jpg", "pro-ayalon-14.jpg", "pro-ayalon-15.jpg", "pro-ayalon-16.jpg", "pro-ayalon-17.jpg"],
+    images: ["pro-ayalon-01.jpg", "pro-ayalon-02.jpg", "pro-ayalon-03.jpg", "pro-ayalon-04.jpg", "pro-ayalon-05.jpg", "pro-ayalon-06.jpg", "pro-ayalon-07.jpg", "pro-ayalon-08.jpg", "pro-ayalon-09.jpg", "pro-ayalon-10.jpg", "pro-ayalon-11.jpg", "pro-ayalon-12.jpg", "pro-ayalon-13.jpg", "pro-ayalon-14.jpg", "pro-ayalon-15.jpg", "pro-ayalon-16.jpg", "pro-ayalon-17.jpg", "pro-ayalon-18.jpg", "pro-ayalon-19.jpg"],
     imageLabels: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17"]
   },
   {
@@ -145,7 +145,7 @@ const projects = [
     contribution: "The project links sites in Halisa and Bat Galim through a lightweight connective system. Adaptive envelopes, flexible event platforms, community programs, and landscape repair transform obsolete infrastructure into shared public space.",
     distinction: "Yitzhak Yashar Award · Final Project Nominee",
     tags: ["Graduation Project", "Adaptive Reuse", "Civic Space", "Urban Strategy"],
-    images: academicSlides(13, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12),
+    images: ["academic-reliving-video.mp4", ...academicSlides(13, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)],
     imageLabels: originalSlideLabels(2, 13)
   },
   {
@@ -255,6 +255,10 @@ const modal = document.querySelector("[data-project-modal]");
 const lightbox = document.querySelector("[data-lightbox]");
 let currentProject = null;
 let currentImageIndex = 0;
+const isVideoAsset = asset => /\.(mp4|webm|ogg)$/i.test(asset);
+const mediaMarkup = (asset, alt) => isVideoAsset(asset)
+  ? `<video src="${imagePath(asset)}" autoplay muted loop playsinline preload="auto" aria-label="${alt}"></video>`
+  : `<img src="${imagePath(asset)}" alt="${alt}" loading="lazy">`;
 
 function cardTemplate(project, index) {
   const groupLabel = project.category === "professional" ? "Office project" : "Bachelor project";
@@ -262,7 +266,7 @@ function cardTemplate(project, index) {
   return `
     <button class="project-card reveal" type="button" data-project="${project.id}" data-category="${project.category}" aria-label="Open ${project.title} project">
       <span class="project-card-media">
-        <img src="${imagePath(project.images[0])}" alt="${project.title} — ${project.subtitle}" loading="lazy">
+        ${mediaMarkup(project.images[0], `${project.title} — ${project.subtitle}`)}
       </span>
       <span class="project-card-info">
         <span class="project-card-heading">
@@ -303,7 +307,7 @@ function openProject(project) {
   modal.querySelector("[data-modal-detail]").innerHTML = `<h3>${detailTitle}</h3><div class="modal-detail-content"><p>${project.contribution}</p>${projectNotes ? `<div class="modal-project-notes">${projectNotes}</div>` : ""}</div>`;
   modal.querySelector("[data-gallery-thumbs]").innerHTML = project.images.map((image, index) => `
     <button type="button" data-thumb="${index}" class="${index === 0 ? "is-active" : ""}" aria-label="View ${project.title} image ${project.imageLabels[index]}">
-      <img src="${imagePath(image)}" alt="${project.title} — image ${project.imageLabels[index]}" loading="lazy">
+      ${mediaMarkup(image, `${project.title} — image ${project.imageLabels[index]}`)}
       <span>${project.imageLabels[index]}</span>
     </button>`).join("");
   setModalImage(0);
@@ -314,9 +318,14 @@ function openProject(project) {
 
 function setModalImage(index) {
   currentImageIndex = index;
-  const image = modal.querySelector("[data-modal-image]");
-  image.src = imagePath(currentProject.images[index]);
-  image.alt = `${currentProject.title} — image ${currentProject.imageLabels[index]}`;
+  const current = modal.querySelector("[data-modal-image], [data-modal-video]");
+  const asset = currentProject.images[index];
+  const alt = `${currentProject.title} — image ${currentProject.imageLabels[index]}`;
+  if (isVideoAsset(asset)) {
+    const video = document.createElement("video"); video.dataset.modalVideo = ""; video.src = imagePath(asset); video.autoplay = true; video.muted = true; video.loop = true; video.playsInline = true; video.controls = true; video.setAttribute("aria-label", alt); current.replaceWith(video);
+  } else {
+    const image = current && current.matches("[data-modal-image]") ? current : document.createElement("img"); image.dataset.modalImage = ""; image.src = imagePath(asset); image.alt = alt; current.replaceWith(image);
+  }
   modal.querySelector("[data-gallery-caption]").textContent = `${currentProject.imageLabels[index]} / ${String(currentProject.images.length).padStart(2, "0")}`;
   modal.querySelectorAll("[data-thumb]").forEach(button => button.classList.toggle("is-active", Number(button.dataset.thumb) === index));
 }
