@@ -301,6 +301,7 @@ button { color: inherit; font: inherit; }
 .modal-gallery { margin-top: 4rem; }
 .gallery-main { position: relative; width: 100%; min-height: 360px; max-height: 72vh; cursor: zoom-in; overflow: hidden; padding: 0; border: 0; background: #deded8; }
 .gallery-main img, .gallery-main video { width: 100%; max-height: 72vh; object-fit: contain; margin: auto; }
+.gallery-main video { width: auto; max-width: 82%; max-height: 62vh; display: block; }
 .gallery-main span { position: absolute; right: 1rem; bottom: 1rem; padding: .65rem .8rem; background: var(--yellow); font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .gallery-caption { margin: .8rem 0 0; color: var(--muted); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
 .gallery-thumbs { display: grid; grid-template-columns: repeat(6,1fr); gap: .65rem; margin-top: .65rem; }
