@@ -176,8 +176,8 @@ const projects = [
     contribution: "Canopies, photovoltaic arrays, productive landscapes, play areas, and coastal public space improve thermal performance while supporting everyday community life and local ecological systems.",
     academicContext: "International Exchange Studio · Technical University of Munich",
     tags: ["Climate Design", "Landscape", "Retrofit", "Environmental Analysis"],
-    images: academicSlideRange(26, 32),
-    imageLabels: originalSlideLabels(26, 32)
+    images: academicSlideRange(26, 31),
+    imageLabels: originalSlideLabels(26, 31)
   },
   {
     id: "academic-we-live",
@@ -207,8 +207,8 @@ const projects = [
     contribution: "New pedestrian routes, mixed-use volumes, civic anchors, and public courtyards reinforce existing neighborhoods while bridging Jabotinsky Road and Railway Street.",
     distinction: "PechaKucha Competition · Shahar Ziv Prize Nominee",
     tags: ["Urbanism", "Connectivity", "Mixed Use", "Public Space"],
-    images: academicSlides(22, 21, 23, 24, 25),
-    imageLabels: originalSlideLabels(21, 25)
+    images: academicSlides(22, 21, 23, 24),
+    imageLabels: originalSlideLabels(21, 24)
   },
   {
     id: "academic-adaptive",
